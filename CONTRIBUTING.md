@@ -10,6 +10,10 @@ Thanks for wanting to make Indian tax filing less painful. Contributions of ever
 4. **No real tax data, anywhere.** No real PAN, Aadhaar, names, or figures from an actual return in issues, PRs, or test fixtures. Start from `skills/itr-wala/assets/example-income.json` and change only what you need. The validator rejects PAN-shaped and Aadhaar-shaped strings by design; do not work around it.
 5. **The installer defaults to its own repo.** `DEFAULT_REPO` in `install.sh` must name the repository the script lives in - every copy points it at itself. An installer defaulting to a repo its operator does not control means every install silently re-trusts code nobody reviewed, which defeats the point of a tool this auditable. Its *value* is the one line that legitimately differs between any two copies of this project; everything else (`ITR_WALA_REF`, `ITR_WALA_NO_FETCH`, `ITR_WALA_REPO`, the scope flags) must stay generic, so the mechanism merges cleanly in any direction. Resist adding knobs that only make sense downstream of somewhere - "install the *other* repo's version" is already `ITR_WALA_REPO=<url>`.
 
+## Where to send it
+
+This repo is a reviewed fork of [karanb192/itr-wala](https://github.com/karanb192/itr-wala). **Anything touching tax logic - rates, interest, form selection, reference docs - belongs upstream**, where the engine is maintained; open it there so every user gets it. Only fork-specific plumbing (the install path, `DEFAULT_REPO`) stays here.
+
 ## Running the tests
 
 From the repo root:

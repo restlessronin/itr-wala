@@ -2,9 +2,11 @@
 
 Agent skill for filing Indian income tax returns (ITR), FY 2025-26 / AY 2026-27.
 
-- `DEFAULT_REPO` in `install.sh` must always name THIS repo, so any copy
-  installs its own reviewed code by default - see CONTRIBUTING.md rule 5 and
-  "Install from a branch you reviewed" in README.md.
+- This is a reviewed fork of https://github.com/karanb192/itr-wala. The tax
+  engine and docs are upstream's work and tax-logic changes belong there;
+  what this fork adds is the fork-review-pin install path (see "Install from
+  a branch you reviewed" in README.md). `DEFAULT_REPO` in `install.sh` must
+  always name THIS repo, never upstream - see CONTRIBUTING.md rule 5.
 - The skill lives at `skills/itr-wala/SKILL.md` (Agent Skills standard -
   works in Claude Code, Codex CLI, and Gemini CLI). Codex discovers it
   automatically inside this repo via `.agents/skills`.

@@ -23,7 +23,7 @@
 #   ITR_WALA_REPO=<url> ./install.sh             # pull from a different repo
 #
 # Claude Code users can skip this entirely (name whichever repo you trust):
-#   /plugin marketplace add karanb192/itr-wala
+#   /plugin marketplace add restlessronin/itr-wala
 #   /plugin install itr-wala@itr-wala
 #
 # macOS and Linux. Windows: use WSL, or copy skills/itr-wala into
@@ -39,7 +39,7 @@ set -euo pipefail
 # trust-on-every-install problem the review-first workflow exists to remove.
 # To pull from anywhere else, name it explicitly - e.g. the original project:
 #   ITR_WALA_REPO=https://github.com/karanb192/itr-wala.git ./install.sh
-DEFAULT_REPO="https://github.com/karanb192/itr-wala.git"   # point this at YOUR repo
+DEFAULT_REPO="https://github.com/restlessronin/itr-wala.git"   # point this at YOUR repo
 # ---------------------------------------------------------------------------
 
 # Remote source, used ONLY when this script is not run from a checkout.

@@ -8,18 +8,18 @@
 
 ```
 # Review-first (recommended): clone, read it, install the bytes you just read
-git clone https://github.com/karanb192/itr-wala.git
+git clone https://github.com/restlessronin/itr-wala.git
 cd itr-wala && ./install.sh          # also: codex, gemini, all
 
 # Or scope it to just the folder your tax documents live in
 cd ~/tax-2026 && ~/itr-wala/install.sh --here
 
-# Claude Code plugin (name whichever repo you trust)
-/plugin marketplace add karanb192/itr-wala
+# Claude Code plugin (name any fork you trust)
+/plugin marketplace add restlessronin/itr-wala
 /plugin install itr-wala@itr-wala
 ```
 
-Run from a checkout, `install.sh` **never touches the network** - it copies the files you just read. See [Install from a branch you reviewed](#install-from-a-branch-you-reviewed) for why that matters when the tool handles your salary and bank data.
+Run from a checkout, `install.sh` **never touches the network** - it copies the files you just read. This is a reviewed fork of [karanb192/itr-wala](https://github.com/karanb192/itr-wala); see [Install from a branch you reviewed](#install-from-a-branch-you-reviewed) for why that matters when the tool handles your salary and bank data, and [Credits](#credits) for the original.
 
 ![itr-wala demo: golden tests pass, income validates against document totals, both regimes computed - ₹42,811 found](demo/demo.gif)
 
@@ -170,7 +170,7 @@ So the installer is built for a fork-review-pin workflow instead:
 **3. Point the installer at your fork** - one line, near the top of `install.sh`:
 
 ```bash
-DEFAULT_REPO="https://github.com/karanb192/itr-wala.git"   # point this at YOUR repo
+DEFAULT_REPO="https://github.com/restlessronin/itr-wala.git"   # point this at YOUR repo
 ```
 
 It must name the repo the script *lives in*. An installer defaulting to a repo its operator does not control re-introduces the exact problem this avoids.
@@ -207,6 +207,8 @@ The installer prints the resolved commit hash on every fetch, so an unattended r
 
 This is meant to be a community tool. Rates change every Finance Act, portal notes rot mid-season, and edge cases surface all year. PRs and issues are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md). The one hard rule: any change to a tax figure ships with a hand-derived test and its statutory source.
 
+**Tax-logic contributions belong [upstream](https://github.com/karanb192/itr-wala)** - that is where the engine is maintained, and this fork tracks it. Open them there so everyone gets them.
+
 ## Found a bug?
 
 It's filing season - bug reports get priority, wrong-rate reports get top priority.
@@ -216,6 +218,7 @@ It's filing season - bug reports get priority, wrong-rate reports get top priori
 
 ## Credits
 
+- **[karanb192/itr-wala](https://github.com/karanb192/itr-wala) (MIT) - the upstream project, and effectively all of this.** The tax engine, the validator, the golden tests, the fuzzer and the reference docs are Karan Bansal's work. This fork adds a fork-review-pin install path and changes nothing about the tax math. Contributions here are meant to go back upstream.
 - [shivprime94/file-itr](https://github.com/shivprime94/file-itr) (MIT) - the first Indian ITR skill; its hard-won portal field notes and AIS SFT-code research informed our reference docs. This project's thesis is different (deterministic engine + validators + tests vs. pure prompting), but they walked first.
 - [robbalian/claude-tax-filing](https://github.com/robbalian/claude-tax-filing) - proved the scripts-not-vibes pattern for US returns.
 - [anthropics/skills](https://github.com/anthropics/skills) - the skill-structure conventions this follows.
